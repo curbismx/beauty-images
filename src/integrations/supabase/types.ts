@@ -28,6 +28,7 @@ export type Database = {
           split_pct: number
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           bank_details?: string | null
@@ -62,7 +63,7 @@ export type Database = {
           bounce_note: string | null
           bounced_at: string | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           id: string
           last_emailed_at: string | null
           name: string
@@ -72,12 +73,13 @@ export type Database = {
           unsubscribed_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           apollo_id?: string | null
           bounce_note?: string | null
           bounced_at?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           last_emailed_at?: string | null
           name?: string
@@ -92,7 +94,7 @@ export type Database = {
           bounce_note?: string | null
           bounced_at?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           last_emailed_at?: string | null
           name?: string
@@ -111,6 +113,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           html: string
@@ -144,6 +147,7 @@ export type Database = {
           test_to: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           daily_limit?: number
           footer?: string
@@ -198,6 +202,7 @@ export type Database = {
           subject: string
           to_email: string
         }
+        ComputedFields: never
         Insert: {
           clicked_at?: string | null
           clicks?: number
@@ -240,17 +245,18 @@ export type Database = {
       }
       art_settings: {
         Row: {
-          fields: Json
+          fields: NonNullable<Json>
           id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          fields: Json
+          fields: NonNullable<Json>
           id?: number
           updated_at?: string
         }
         Update: {
-          fields?: Json
+          fields?: NonNullable<Json>
           id?: number
           updated_at?: string
         }
@@ -265,6 +271,7 @@ export type Database = {
           industry: string | null
           name: string | null
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string
@@ -294,6 +301,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -326,6 +334,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -354,6 +363,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -378,6 +388,7 @@ export type Database = {
           sort_order: number
           storage_path: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           filename: string
@@ -419,6 +430,7 @@ export type Database = {
           storage_path: string
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           availability?: string
@@ -480,6 +492,7 @@ export type Database = {
           referer: string | null
           session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           country?: string | null
@@ -510,6 +523,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -551,6 +565,7 @@ export type Database = {
           usage_type: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_code?: string | null
           agent_id?: string | null
@@ -628,6 +643,7 @@ export type Database = {
           key: string
           value: Json | null
         }
+        ComputedFields: never
         Insert: {
           key: string
           value?: Json | null
@@ -646,6 +662,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -672,6 +689,7 @@ export type Database = {
           storage_path: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           detected_image_number?: number | null
@@ -698,6 +716,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           role: string
@@ -726,6 +745,7 @@ export type Database = {
           visit_count: number
           visit_date: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           country?: string | null
@@ -768,13 +788,16 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
       }
       has_role: { Args: { _role: string; _user_id: string }; Returns: boolean }
-      image_jobs_waiting: { Args: never; Returns: boolean }
+      image_jobs_waiting: { Args: Record<PropertyKey, never>; Returns: boolean }
       move_to_dlq: {
         Args: {
           dlq_name: string
@@ -792,9 +815,9 @@ export type Database = {
           read_ct: number
         }[]
       }
-      release_held_images: { Args: never; Returns: number }
-      sleep_image_jobs: { Args: never; Returns: boolean }
-      start_image_jobs: { Args: never; Returns: undefined }
+      release_held_images: { Args: Record<PropertyKey, never>; Returns: number }
+      sleep_image_jobs: { Args: Record<PropertyKey, never>; Returns: boolean }
+      start_image_jobs: { Args: Record<PropertyKey, never>; Returns: undefined }
     }
     Enums: {
       [_ in never]: never
